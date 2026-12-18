@@ -1,0 +1,392 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NetPilot | Network Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h2>NetPilot</h2>
+        <p class="subtitle">Network Management</p>
+
+        <nav>
+            <a href="#" class="active">Dashboard</a>
+            <a href="#networkBuilder">Network Builder</a>
+            <a href="#routingSection">Routing</a>
+            <a href="#monitoringSection">Monitoring</a>
+            <a href="#congestionSection">Congestion</a>
+            <a href="#socketSection">TCP / UDP Testing</a>
+            <a href="#reportsSection">Reports</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <header>
+            <div>
+                <h1>Network Dashboard</h1>
+                <p>Welcome to NetPilot</p>
+            </div>
+            <span class="status">System Ready</span>
+        </header>
+
+        <!-- Dashboard Statistics -->
+        <section class="stats">
+
+            <div class="card">
+                <h3>Total Devices</h3>
+                <p>0</p>
+            </div>
+
+            <div class="card">
+                <h3>Active Links</h3>
+                <p>0</p>
+            </div>
+<div class="card">
+    <h3>Network Latency</h3>
+    <p id="networkLatency">-- ms</p>
+</div>
+
+           <div class="card">
+    <h3>Network Status</h3>
+    <p id="networkStatus">Checking...</p>
+</div>
+        </section>
+
+        <!-- Network Builder -->
+        <section class="network-section" id="networkBuilder">
+
+            <h2>Network Builder</h2>
+
+            <div class="builder-toolbar">
+                <button id="addPC">+ Add PC</button>
+                <button id="addRouter">+ Add Router</button>
+                <button id="addSwitch">+ Add Switch</button>
+                <button id="connectDevices">Connect Devices</button>
+                <button id="clearNetwork">Clear Network</button>
+            </div>
+
+            <p id="builderMessage">
+                Add devices, then click Connect Devices and select two devices.
+            </p>
+
+            <div id="networkCanvas"></div>
+
+            <!-- Device Information -->
+            <div class="device-details">
+                <h3>Device Information</h3>
+
+                <p id="deviceName">No device selected</p>
+                <p id="deviceType">Type: --</p>
+                <p id="deviceId">Device ID: --</p>
+
+                <button id="removeDevice">Remove Selected Device</button>
+            </div>
+
+            <!-- Link Information -->
+            <div class="device-details">
+                <h3>Link Information</h3>
+
+                <p id="linkName">No link selected</p>
+                <p id="linkLatency">Latency: --</p>
+                <p id="linkBandwidth">Bandwidth: --</p>
+                <p id="linkLoss">Packet Loss: --</p>
+
+                <button id="editLink">Edit Link Properties</button>
+            </div>
+
+        </section>
+
+        <!-- Intelligent Routing -->
+        <section class="network-section" id="routingSection">
+
+            <h2>Intelligent Routing</h2>
+
+            <p>
+                Find the best network path between two devices
+                using Dijkstra's shortest-path algorithm.
+            </p>
+
+            <div class="device-details">
+
+                <h3>Route Configuration</h3>
+
+                <label for="sourceDevice">Source Device</label>
+                <select id="sourceDevice">
+                    <option value="">Select Source Device</option>
+                </select>
+
+                <br><br>
+
+                <label for="destinationDevice">Destination Device</label>
+                <select id="destinationDevice">
+                    <option value="">Select Destination Device</option>
+                </select>
+
+                <br><br>
+
+                <button id="findBestRoute">
+                    Find Best Route
+                </button>
+
+            </div>
+
+            <div class="device-details">
+
+                <h3>Routing Results</h3>
+
+                <p id="routeStatus">No route calculated yet.</p>
+                <p id="routePath">Best Path: --</p>
+                <p id="routeLatency">Total Latency: --</p>
+
+            </div>
+
+        </section>
+
+        <!-- Other Modules -->
+        <section class="bottom-section">
+
+            <div class="card">
+                <h2>Network Monitoring</h2>
+                <p>Monitor latency, bandwidth and packet loss.</p>
+                <button>View Monitoring</button>
+            </div>
+
+        </section>
+
+        <!-- Network Monitoring -->
+        <section id="monitoringSection" class="dashboard-section">
+
+            <h2>Network Monitoring</h2>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <h3>Active Devices</h3>
+                    <p id="activeDevices">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Active Links</h3>
+                    <p id="monitorActiveLinks">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Average Latency</h3>
+                    <p id="averageLatency">0 ms</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Average Packet Loss</h3>
+                    <p id="averagePacketLoss">0%</p>
+                </div>
+
+            </div>
+
+            <h3>Device Monitoring</h3>
+            <div id="deviceMonitoring"></div>
+
+            <h3>Link Monitoring</h3>
+            <div id="linkMonitoring"></div>
+
+        </section>
+
+        <!-- Congestion Detection -->
+        <section id="congestionSection" class="network-section">
+
+            <h2>Network Congestion Detection</h2>
+
+            <p>Monitor network traffic and detect overloaded links.</p>
+
+            <div class="device-details">
+
+                <h3>Traffic Simulation</h3>
+
+                <label for="trafficLoad">Traffic Load (Mbps)</label>
+
+                <input
+                    type="number"
+                    id="trafficLoad"
+                    min="0"
+                    value="20"
+                    placeholder="Enter traffic load"
+                >
+
+                <button id="simulateTraffic">
+                    Simulate Traffic
+                </button>
+
+            </div>
+
+            <div class="device-details">
+
+                <h3>Congestion Results</h3>
+
+                <p id="congestionStatus">No simulation performed.</p>
+                <p id="linkUtilization">Link Utilization: --</p>
+
+            </div>
+
+        </section>
+
+        <!-- TCP / UDP Communication Console -->
+        <section id="socketSection" class="network-section">
+
+            <h2>NetPilot Communication Console</h2>
+
+            <p>Send and receive messages using TCP and UDP protocols.</p>
+
+            <!-- Communication Configuration -->
+            <div class="device-details communication-config">
+
+                <h3>Communication Configuration</h3>
+
+                <label for="protocol">Select Protocol</label>
+                <select id="protocol">
+                    <option value="TCP">TCP</option>
+                    <option value="UDP">UDP</option>
+                </select>
+
+                <br><br>
+
+                <label for="senderDevice">Sender Device</label>
+                <select id="senderDevice">
+                    <option value="">Select Sender</option>
+                </select>
+
+                <br><br>
+
+                <label for="receiverDevice">Receiver Device</label>
+                <select id="receiverDevice">
+                    <option value="">Select Receiver</option>
+                </select>
+
+                <br><br>
+
+                <label for="senderIP">Sender IP</label>
+                <input type="text" id="senderIP" value="127.0.0.1">
+
+                <br><br>
+
+                <label for="receiverIP">Receiver IP</label>
+                <input type="text" id="receiverIP" value="127.0.0.1">
+
+                <br><br>
+
+                <label for="portNumber">Port Number</label>
+                <input type="number" id="portNumber" value="5000">
+
+            </div>
+
+            <!-- Visual Communication Console -->
+            <div class="communication-console">
+
+                <div class="chat-header">
+                    <div>
+                        <h3>Message Console</h3>
+                        <p>Network communication activity</p>
+                    </div>
+
+                    <span class="chat-protocol" id="chatProtocol">
+                        TCP
+                    </span>
+                </div>
+
+                <div class="chat-messages" id="chatMessages">
+
+                    <div class="chat-empty" id="chatEmpty">
+                        <p>No messages yet.</p>
+                        <span>Send a message to start communication.</span>
+                    </div>
+
+                    <div class="message-bubble sent-bubble">
+                        <span class="message-label">You · Sent</span>
+                        <p id="sentMessage">Sent Message: --</p>
+                    </div>
+
+                    <div class="message-bubble received-bubble">
+                        <span class="message-label">Receiver · Received</span>
+                        <p id="receivedMessage">Received Message: --</p>
+                    </div>
+
+                </div>
+
+                <div class="chat-status">
+                    <span class="status-indicator"></span>
+                    <p id="socketStatus">Waiting for communication...</p>
+                </div>
+
+                <div class="chat-input-area">
+
+                    <input
+                        type="text"
+                        id="messageData"
+                        placeholder="Type your message..."
+                    >
+
+                    <button id="sendMessage">
+                        Send Message
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Network Reports -->
+        <section id="reportsSection" class="network-section">
+
+            <h2>Network Reports</h2>
+
+            <p>
+                View a summary of your network performance
+                and communication tests.
+            </p>
+
+            <div class="device-details">
+
+                <h3>Network Summary</h3>
+
+                <p>Total Devices: <strong id="reportDevices">0</strong></p>
+                <p>Total Links: <strong id="reportLinks">0</strong></p>
+                <p>Average Latency: <strong id="reportLatency">0 ms</strong></p>
+                <p>Average Packet Loss: <strong id="reportPacketLoss">0%</strong></p>
+
+            </div>
+
+            <div class="device-details">
+
+                <h3>Communication Summary</h3>
+
+                <p>TCP Tests: <strong id="reportTCP">0</strong></p>
+                <p>UDP Tests: <strong id="reportUDP">0</strong></p>
+                <p>Successful Tests: <strong id="reportSuccess">0</strong></p>
+
+            </div>
+
+            <div class="device-details">
+
+                <h3>Congestion Summary</h3>
+
+                <p id="reportCongestion">
+                    No congestion simulation performed.
+                </p>
+
+            </div>
+
+            <button id="generateReport">Generate Report</button>
+
+        </section>
+
+    </main>
+
+    <script src="https://unpkg.com/cytoscape/dist/cytoscape.min.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
